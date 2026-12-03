@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จัดการข้อมูลสินค้า | Smart Online Sales</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="catalog.css">
+<main>
+<header><p>Smart Online Sales Operation System</p><h1>จัดการข้อมูลสินค้า</h1><a href="index.html">กลับหน้าการเชื่อมต่อ</a></header>
+<section id="login-panel" class="catalog-panel">
+<h2>เข้าสู่ระบบร้านค้า</h2>
+<form id="catalog-login" class="catalog-controls">
+<label>อีเมล<input name="email" type="email" autocomplete="username" required></label>
+<label>รหัสผ่าน<input name="password" type="password" autocomplete="current-password" required></label>
+<button>เข้าสู่ระบบ</button>
+</form>
+</section>
+<p id="catalog-status" role="status" aria-live="polite"></p>
+<section id="catalog-workspace" hidden>
+<div class="catalog-controls">
+<label>ร้าน<select id="catalog-store"></select></label>
+<button type="button" id="catalog-logout">ออกจากระบบ</button>
+</div>
+<section class="catalog-panel">
+<div class="catalog-controls">
+<label>ชื่อสินค้า หรือ SKU<input id="catalog-search" type="search"></label>
+<label>หมวดหมู่<select id="category-filter"></select></label>
+<label>ความพร้อม<select id="readiness-filter"><option value="">ทั้งหมด</option><option value="ai">พร้อมใช้ตอบแชท</option><option value="listing">พร้อมเตรียมลงขาย</option><option value="incomplete">ข้อมูลยังไม่ครบ</option></select></label>
+<label>ช่องทางสำหรับตรวจ<select id="platform-filter"></select></label>
+<button type="button" id="catalog-new">เพิ่มสินค้า</button>
+</div>
+<p id="catalog-metric"></p>
+<ul id="catalog-results"></ul>
+</section>
+<section id="catalog-editor" class="catalog-panel" hidden>
+<h2 id="catalog-editor-title"></h2>
+<form id="product-form">
+<div id="product-fields"></div>
+<p id="product-readiness" role="status"></p>
+<details><summary>ตรวจข้อมูลตัวอย่างสำหรับ AI และลงขาย</summary><pre id="product-preview"></pre></details>
+<button id="product-save">บันทึกแบบร่าง</button>
+</form>
+</section>
+</section>
+</main>
+<script type="module" src="catalog-page.js"></script>
+</html>

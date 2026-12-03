@@ -1,5 +1,5 @@
-const project = 'https://dqqndugyztzgminjirfq.supabase.co';
-const publishableKey = 'sb_publishable_iw7G2gFk_G7T_j1GhV4WKQ_EAGbWtxF';
+export const project = 'https://dqqndugyztzgminjirfq.supabase.co';
+export const publishableKey = 'sb_publishable_iw7G2gFk_G7T_j1GhV4WKQ_EAGbWtxF';
 
 export function demoClient(fetcher = fetch) {
   async function request(path, {token, data, upsert} = {}) {
