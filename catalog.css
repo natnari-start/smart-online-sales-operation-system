@@ -1,0 +1,14 @@
+.catalog-panel{background:#fff;border:1px solid #ccd9da;border-radius:14px;margin:18px 0;padding:16px}
+.catalog-panel h2{margin-top:0}
+.catalog-controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.catalog-controls label,#product-fields label{display:grid;gap:4px;min-width:0}
+.catalog-controls input,.catalog-controls select,#product-fields input,#product-fields select,#product-fields textarea{font:inherit;box-sizing:border-box;width:100%;min-width:0;border:1px solid #73878b;border-radius:6px;padding:7px;background:#fff;color:inherit}
+#product-fields input[type=checkbox]{width:auto}
+#product-fields fieldset{border:1px solid #ccd9da;border-radius:10px;padding:12px;margin:12px 0;min-width:0}
+.catalog-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
+#catalog-results{list-style:none;padding:0}
+#catalog-results li{padding:9px 0;border-bottom:1px solid #e0eaea}
+#catalog-results button{padding:4px 10px;margin-right:10px}
+#product-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef5f4;padding:12px}
+#product-readiness{white-space:pre-line}
+button:disabled{opacity:.55;cursor:default}
