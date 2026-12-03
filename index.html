@@ -7,6 +7,20 @@
 <main>
 <header><p>Smart Online Sales Operation System</p><h1>การเชื่อมต่อแพลตฟอร์ม</h1><p>ตรวจสถานะบัญชีร้านและสิทธิ์ของแต่ละฟังก์ชัน</p></header>
 <p role="status" id="result"></p>
+<section aria-labelledby="import-title" class="import-panel">
+<h2 id="import-title">บันทึกผลนำเข้าจำลอง · Shopify</h2>
+<p>ใช้บัญชีทดสอบของโครงการเพื่อบันทึก SKU DEMO-BOTTLE-500 ลง Supabase</p>
+<form id="demo-login">
+<label>อีเมล <input name="email" type="email" autocomplete="username" required></label>
+<label>รหัสผ่าน <input name="password" type="password" autocomplete="current-password" required></label>
+<button>เข้าสู่ระบบทดลอง</button>
+</form>
+<div id="demo-actions" hidden>
+<button id="demo-save" type="button">บันทึกผลจำลอง</button>
+<button id="demo-logout" type="button">ออกจากระบบ</button>
+</div>
+<p id="demo-result" role="status"></p>
+</section>
 <div id="platforms"></div>
 </main>
 <script type="module" src="app.js"></script>

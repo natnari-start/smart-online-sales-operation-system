@@ -48,3 +48,52 @@ for (const [label, platforms] of groups) {
     grid.append(card);
   }
 }
+
+import {demoClient} from './supabase-demo.js';
+
+const client = demoClient();
+const login = document.querySelector('#demo-login');
+const loginButton = login.querySelector('button');
+const actions = document.querySelector('#demo-actions');
+const saveButton = document.querySelector('#demo-save');
+const logoutButton = document.querySelector('#demo-logout');
+const demoResult = document.querySelector('#demo-result');
+let session;
+
+login.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const {email, password} = Object.fromEntries(new FormData(login));
+  loginButton.disabled = true;
+  try {
+    session = await client.signIn(email, password);
+    login.hidden = true;
+    actions.hidden = false;
+    demoResult.textContent = 'เข้าสู่ระบบแล้ว พร้อมบันทึกผลจำลอง';
+  } catch (error) {
+    demoResult.textContent = error.message;
+  } finally {
+    login.elements.password.value = '';
+    loginButton.disabled = false;
+  }
+});
+
+saveButton.addEventListener('click', async () => {
+  saveButton.disabled = true;
+  logoutButton.disabled = true;
+  try {
+    const row = await client.save(session);
+    demoResult.textContent = 'บันทึกผลจำลองแล้ว · ' + row.sku + ' · ' + date.format(new Date(row.synced_at));
+  } catch (error) {
+    demoResult.textContent = error.message;
+  } finally {
+    saveButton.disabled = false;
+    logoutButton.disabled = false;
+  }
+});
+
+logoutButton.addEventListener('click', () => {
+  session = undefined;
+  actions.hidden = true;
+  login.hidden = false;
+  demoResult.textContent = 'ออกจากหน้าทดลองแล้ว';
+});
